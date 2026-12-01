@@ -1,6 +1,6 @@
 # Publish Once API — v1 plan
 
-Status: approved. Shivang assigned the complete v1 build to Codex while Claude is offline. The original split below records the plan.
+Status: v1 built and verified on codex/v1. Shivang assigned the complete build to Codex while Claude was offline. The table records the original split.
 
 ## Scope
 
@@ -42,6 +42,6 @@ Alerts are shared among authenticated callers for the requested region. Post dat
 
 ## Claims
 
-- [codex] In progress — steps 6–8 on codex/docker and codex/tests-docs. Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Container configuration is drafted. PostgreSQL and Redis passed dependency smoke checks. API image and integration tests await the Claude-owned implementation. Hub notes are on codex/publish-once-notes.
+- [codex] Done — drafted the container layout on codex/docker and integrated it into codex/v1.
 
-- [codex] In progress — complete steps 2–8 on codex/v1 from codex/docker. Files: package.json, package-lock.json, tsconfig.json, .gitignore, .env.example, AGENTS.md, CLAUDE.md, migrations/, src/, Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Hub learning notes and tracker remain on codex/publish-once-notes.
+- [codex] Done — completed steps 2–8 on codex/v1: TypeScript Express API, PostgreSQL migrations and outbox, guarded BullMQ publishing, author-scoped feed, regional alerts, Docker Compose, seven passing integration tests, README and interview prep. Live Compose smoke verified replay, Redis shutdown and catch-up, and PostgreSQL health. The cloud Docker npm install failed online, so the smoke image used locked npm packages from a local cache. Next: Shivang reviews the v1 branch and hub notes.
