@@ -42,4 +42,4 @@ Alerts are shared among authenticated callers for the requested region. Post dat
 
 ## Claims
 
-- [codex] In progress — steps 6–8 on codex/docker and codex/tests-docs. Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Hub branch codex/publish-once-notes holds the pushed coordination claim while the demo repository is unavailable.
+- [codex] In progress — steps 6–8 on codex/docker and codex/tests-docs. Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Container configuration is drafted. PostgreSQL and Redis passed dependency smoke checks. API image and integration tests await the Claude-owned implementation. Hub notes are on codex/publish-once-notes.
