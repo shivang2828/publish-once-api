@@ -1,6 +1,6 @@
 # Publish Once API — v1 plan
 
-Status: awaiting Shivang's approval. This document is the only deliverable for the planning phase.
+Status: v1 built and verified on codex/v1. Shivang assigned the complete build to Codex while Claude was offline. The table records the original split.
 
 ## Scope
 
@@ -39,3 +39,9 @@ Alerts are shared among authenticated callers for the requested region. Post dat
 - Claude owns app source, dependencies, configuration and migrations. Codex owns container files, tests and reviewer docs. In the shared task tracker, each agent edits only its own claim and completion lines. Coordinate a contract or dependency change with the owning agent.
 - After Shivang approves, push a task claim before implementation. Work on the named branches, use small commits, and pull with rebase from main before each push once main exists. Shivang reviews and merges. Do not force-push or commit directly to main.
 - The demo's interview file is requested for this project. Keep the separate learning notes in the hub. Cloud or production deployment, mobile sync and alert delivery are outside v1.
+
+## Claims
+
+- [codex] Done — drafted the container layout on codex/docker and integrated it into codex/v1.
+
+- [codex] Done — completed steps 2–8 on codex/v1: TypeScript Express API, PostgreSQL migrations and outbox, guarded BullMQ publishing, author-scoped feed, regional alerts, Docker Compose, seven passing integration tests, README and interview prep. Live Compose smoke verified replay, Redis shutdown and catch-up, and PostgreSQL health. The cloud Docker npm install failed online, so the smoke image used locked npm packages from a local cache. Next: Shivang reviews the v1 branch and hub notes.
