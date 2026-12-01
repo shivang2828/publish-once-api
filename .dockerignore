@@ -1,0 +1,10 @@
+.git
+node_modules
+dist
+coverage
+.env
+.env.*
+*.log
+tests
+docs
+INTERVIEW_PREP.md

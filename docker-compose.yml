@@ -1,0 +1,68 @@
+x-app: &app
+  image: publish-once-api:local
+  build: .
+  init: true
+  environment:
+    NODE_ENV: production
+    PORT: 3000
+    DATABASE_URL: postgres://publish_once:local-demo-only@postgres:5432/publish_once
+    REDIS_URL: redis://redis:6379
+    ALLOW_DEMO_KEY: ${ALLOW_DEMO_KEY:-true}
+    AUTHOR_API_KEYS: ${AUTHOR_API_KEYS:-}
+
+services:
+  migrate:
+    <<: *app
+    command: ["npm", "run", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:${PUBLISH_ONCE_API_PORT:-3000}:3000"
+    depends_on:
+      # Feed reads still work from Postgres without Redis.
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app
+    command: ["npm", "run", "worker"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: publish_once
+      POSTGRES_USER: publish_once
+      POSTGRES_PASSWORD: local-demo-only
+    ports:
+      - "127.0.0.1:${PUBLISH_ONCE_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "publish_once", "-d", "publish_once"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "127.0.0.1:${PUBLISH_ONCE_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  postgres-data:
+  redis-data:
