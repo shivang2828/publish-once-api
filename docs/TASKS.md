@@ -1,6 +1,6 @@
 # Publish Once API — v1 plan
 
-Status: awaiting Shivang's approval. This document is the only deliverable for the planning phase.
+Status: approved. Shivang assigned the complete v1 build to Codex while Claude is offline. The original split below records the plan.
 
 ## Scope
 
@@ -43,3 +43,5 @@ Alerts are shared among authenticated callers for the requested region. Post dat
 ## Claims
 
 - [codex] In progress — steps 6–8 on codex/docker and codex/tests-docs. Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Container configuration is drafted. PostgreSQL and Redis passed dependency smoke checks. API image and integration tests await the Claude-owned implementation. Hub notes are on codex/publish-once-notes.
+
+- [codex] In progress — complete steps 2–8 on codex/v1 from codex/docker. Files: package.json, package-lock.json, tsconfig.json, .gitignore, .env.example, AGENTS.md, CLAUDE.md, migrations/, src/, Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Hub learning notes and tracker remain on codex/publish-once-notes.
