@@ -39,3 +39,7 @@ Alerts are shared among authenticated callers for the requested region. Post dat
 - Claude owns app source, dependencies, configuration and migrations. Codex owns container files, tests and reviewer docs. In the shared task tracker, each agent edits only its own claim and completion lines. Coordinate a contract or dependency change with the owning agent.
 - After Shivang approves, push a task claim before implementation. Work on the named branches, use small commits, and pull with rebase from main before each push once main exists. Shivang reviews and merges. Do not force-push or commit directly to main.
 - The demo's interview file is requested for this project. Keep the separate learning notes in the hub. Cloud or production deployment, mobile sync and alert delivery are outside v1.
+
+## Claims
+
+- [codex] In progress — steps 6–8 on codex/docker and codex/tests-docs. Dockerfile, .dockerignore, docker-compose.yml, tests/, README.md and INTERVIEW_PREP.md. Hub branch codex/publish-once-notes holds the pushed coordination claim while the demo repository is unavailable.
