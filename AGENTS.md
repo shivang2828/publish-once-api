@@ -20,8 +20,7 @@ README in sync with the implementation.
   while accepting drafts and reading published posts continue.
 - Use generic operational errors. Driver messages may contain request or
   database values.
-- The project includes INTERVIEW_PREP.md at Shivang's request. Keep learning
-  notes in shivang-preparation as well.
+- Keep learning notes in shivang-preparation.
 
 ## Verification
 

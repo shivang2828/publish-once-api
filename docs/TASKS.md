@@ -4,7 +4,7 @@ Status: v1 built and verified on codex/v1. Shivang assigned the complete build t
 
 ## Scope
 
-A server-side demo for the Zyaku Backend Engineer application. It shows how a client can retry a publish request after reconnecting and how users can look up alerts by region. Use Node.js 22, TypeScript, Express, PostgreSQL, Redis, BullMQ and Docker. All examples and fixtures use fake data.
+A server-side demo of idempotent publishing and regional alerts. It shows how a client can retry a publish request after reconnecting and how users can look up alerts by region. Use Node.js 22, TypeScript, Express, PostgreSQL, Redis, BullMQ and Docker. All examples and fixtures use fake data.
 
 | Endpoint | Planned behavior |
 | --- | --- |
