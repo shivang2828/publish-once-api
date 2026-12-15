@@ -1,8 +1,6 @@
 # Publish Once API
 
-A backend demo for the Zyaku Backend Engineer application. It shows how a
-creator can retry a post after reconnecting and how readers can find regional
-alerts. Synthetic data only.
+A small backend demo of idempotent publishing and regional alerts. Synthetic data only.
 
 ## Run
 
