@@ -92,5 +92,3 @@ for alternate services. The suite creates a temporary PostgreSQL schema, so the 
 to create schemas. It uses a unique Redis queue prefix. It checks concurrent request replay, a real
 worker retry after commit, failed state, access isolation, regional filtering,
 feed pagination and invalidation, and queue recovery after a Redis outage.
-
-See INTERVIEW_PREP.md for how to explain the implementation.
